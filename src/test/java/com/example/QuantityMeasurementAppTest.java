@@ -95,5 +95,58 @@ public class QuantityMeasurementAppTest {
         assertThrows(IllegalArgumentException.class, () -> {
             new QuantityLength(1.0, null);
         });
+    @Test
+    public void testEquality_YardToYard_SameValue() {
+        QuantityLength yards1 = new QuantityLength(1.0, LengthUnit.YARDS);
+        QuantityLength yards2 = new QuantityLength(1.0, LengthUnit.YARDS);
+        assertTrue(yards1.equals(yards2));
+    }
+
+    @Test
+    public void testEquality_YardToYard_DifferentValue() {
+        QuantityLength yards1 = new QuantityLength(1.0, LengthUnit.YARDS);
+        QuantityLength yards2 = new QuantityLength(2.0, LengthUnit.YARDS);
+        assertFalse(yards1.equals(yards2));
+    }
+
+    @Test
+    public void testEquality_YardToFeet_EquivalentValue() {
+        QuantityLength yards = new QuantityLength(1.0, LengthUnit.YARDS);
+        QuantityLength feet = new QuantityLength(3.0, LengthUnit.FEET);
+        assertTrue(yards.equals(feet));
+    }
+
+    @Test
+    public void testEquality_FeetToYard_EquivalentValue() {
+        QuantityLength feet = new QuantityLength(3.0, LengthUnit.FEET);
+        QuantityLength yards = new QuantityLength(1.0, LengthUnit.YARDS);
+        assertTrue(feet.equals(yards));
+    }
+
+    @Test
+    public void testEquality_YardToInches_EquivalentValue() {
+        QuantityLength yards = new QuantityLength(1.0, LengthUnit.YARDS);
+        QuantityLength inches = new QuantityLength(36.0, LengthUnit.INCHES);
+        assertTrue(yards.equals(inches));
+    }
+
+    @Test
+    public void testEquality_CentimetersToInches_EquivalentValue() {
+        // According to instructions, 1 cm = 0.393701 inches. So 1 / 0.393701 cm = 1 inch
+        // Let's test 1 CM = 0.393701 INCHES as given in the example.
+        QuantityLength centimeters = new QuantityLength(1.0, LengthUnit.CENTIMETERS);
+        QuantityLength inches = new QuantityLength(0.393701, LengthUnit.INCHES);
+        assertTrue(centimeters.equals(inches));
+    }
+
+    @Test
+    public void testEquality_MultiUnit_TransitiveProperty() {
+        QuantityLength yards = new QuantityLength(1.0, LengthUnit.YARDS);
+        QuantityLength feet = new QuantityLength(3.0, LengthUnit.FEET);
+        QuantityLength inches = new QuantityLength(36.0, LengthUnit.INCHES);
+        
+        assertTrue(yards.equals(feet));
+        assertTrue(feet.equals(inches));
+        assertTrue(yards.equals(inches));
     }
 }
